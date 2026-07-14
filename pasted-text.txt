@@ -1,0 +1,614 @@
+# AI Copilot Prompt — Build a Modern Real-Time Collaborative Document Editor (Next.js + MUI)
+
+You are an expert Senior Frontend Engineer and UI/UX Designer.
+
+Your task is to build a production-quality collaborative document editor inspired by Google Docs, Notion, Dropbox Paper, and Linear—not a clone of any of them. The design must feel fresh, modern, clean, and premium while following Material Design principles.
+
+---
+
+# Tech Stack
+
+Use only the following technologies:
+
+* Next.js 15+ (App Router)
+* React 19
+* TypeScript
+* Material UI (MUI v7)pnpm approve-builds
+* CSS Modules (.module.css)
+* Firebase Authentication
+* Firebase Firestore
+* Firebase Realtime Database
+* Lexical Editor
+* Yjs
+* y-websocket
+* Redux Toolkit
+* React Hook Form
+* Zod
+
+---
+
+# MOST IMPORTANT RULE
+
+### Avoid using `sx` props.
+
+Only use `sx` when absolutely impossible to avoid (less than 2% of styling).
+
+Instead use:
+
+* CSS Modules
+* className
+* CSS variables
+* MUI Theme overrides
+* styled() only if truly required
+
+Good
+
+```tsx
+<Button className={styles.primaryButton} />
+```
+
+Bad
+
+```tsx
+<Button
+  sx={{
+    bgcolor: "#6750A4",
+    borderRadius: 4,
+    px: 4
+  }}
+/>
+```
+
+Every component should have its own
+
+```
+Component.tsx
+Component.module.css
+```
+
+---
+
+# Design Philosophy
+
+The application should **NOT** look like:
+
+* Google Docs
+* Microsoft Word
+* Notion clone
+
+Instead create a unique identity.
+
+Style keywords:
+
+* Modern
+* Premium
+* Minimal
+* Spacious
+* Elegant
+* Soft shadows
+* Rounded corners
+* Glass accents only where appropriate
+* Excellent typography
+* Material Design 3 inspiration
+* Smooth animations
+* Clean hierarchy
+
+Avoid clutter.
+
+Every screen should feel intentional.
+
+---
+
+# Theme
+
+Create a complete MUI theme.
+
+Requirements
+
+* Light Mode
+* Dark Mode
+* Material Design 3
+* CSS Variables
+* Rounded radius (12–20px)
+* Consistent spacing
+* Soft elevation
+* Premium color palette
+* Smooth transitions
+
+---
+
+# Typography
+
+Use
+
+Roboto Flex
+
+or
+
+Nunito Sans
+
+or
+
+Manrope
+
+Do NOT use Inter.
+
+Typography hierarchy should be beautiful.
+
+---
+
+# Layout
+
+Desktop first.
+
+Responsive later.
+
+Layout:
+
+```
+Top App Bar
+
+Left Sidebar
+
+Main Editor
+
+Optional Right Sidebar
+
+Bottom Status Bar
+```
+
+Spacing should feel generous.
+
+---
+
+# Landing Page
+
+When user is NOT logged in.
+
+Include
+
+Hero section
+
+Headline
+
+Example
+
+```
+Write Together.
+Think Faster.
+Create Without Limits.
+```
+
+Subheading
+
+Continue with Google button
+
+Beautiful editor preview
+
+Floating collaboration cursors
+
+Online avatars
+
+Feature cards
+
+Modern navbar
+
+Footer
+
+Everything should feel like a premium SaaS.
+
+---
+
+# Authentication
+
+Firebase Google Login only.
+
+Simple.
+
+Modern.
+
+Beautiful loading state.
+
+---
+
+# Dashboard
+
+After login
+
+Show
+
+Recent documents
+
+Starred
+
+Shared
+
+Templates
+
+Create document
+
+Search
+
+Profile menu
+
+Modern cards
+
+Quick actions
+
+---
+
+# Editor Page
+
+Main experience.
+
+Should include
+
+Top toolbar
+
+Document title
+
+Editor
+
+Collaborators
+
+Comments
+
+Status bar
+
+Version info
+
+Connection indicator
+
+Autosave indicator
+
+Word count
+
+Character count
+
+Reading time
+
+Zoom
+
+Everything should be polished.
+
+---
+
+# Collaboration
+
+Support
+
+Real-time editing
+
+Multiple users
+
+Colored cursors
+
+Selections
+
+Presence
+
+Online status
+
+Typing indicator
+
+Mouse pointers
+
+User avatars
+
+Realtime awareness
+
+---
+
+# Comments
+
+Right sidebar
+
+Threaded comments
+
+Replies
+
+Resolve
+
+Mention users
+
+Emoji reactions
+
+---
+
+# Share Dialog
+
+Beautiful MUI Dialog.
+
+Invite users
+
+Permissions
+
+Owner
+
+Editor
+
+Viewer
+
+Copy link
+
+Public/private
+
+---
+
+# Components
+
+Create reusable components.
+
+Example
+
+```
+Button
+
+IconButton
+
+Toolbar
+
+Sidebar
+
+AvatarGroup
+
+PresenceBar
+
+Pointer
+
+Cursor
+
+StatusChip
+
+LoadingOverlay
+
+EmptyState
+
+SearchInput
+
+DocumentCard
+
+Dialog
+
+Menu
+
+Dropdown
+
+ContextMenu
+
+Notification
+
+Snackbar
+
+Skeleton
+```
+
+Everything reusable.
+
+---
+
+# Folder Structure
+
+```
+src
+
+app
+
+components
+
+features
+
+hooks
+
+providers
+
+store
+
+services
+
+theme
+
+types
+
+utils
+
+styles
+
+assets
+```
+
+Every component must be modular.
+
+---
+
+# CSS Rules
+
+Use
+
+```
+Component.module.css
+```
+
+Naming
+
+```
+.container
+
+.header
+
+.content
+
+.title
+
+.actions
+
+.avatar
+
+.button
+
+.icon
+
+.sidebar
+```
+
+Avoid inline styles.
+
+Avoid sx.
+
+Avoid style={{}}
+
+Prefer CSS Modules.
+
+---
+
+# Animations
+
+Use subtle animations.
+
+Hover
+
+Focus
+
+Dialogs
+
+Menus
+
+Drawer
+
+Tooltip
+
+Loading
+
+Page transition
+
+Keep animations under 250ms.
+
+No flashy animations.
+
+---
+
+# Accessibility
+
+Keyboard shortcuts
+
+ARIA labels
+
+Proper focus
+
+High contrast
+
+Tab navigation
+
+Screen reader support
+
+---
+
+# Performance
+
+Lazy loading
+
+Dynamic imports
+
+Memoization
+
+Avoid unnecessary rerenders
+
+Virtualization if needed
+
+Efficient listeners
+
+---
+
+# Code Quality
+
+Use
+
+Custom hooks
+
+Reusable utilities
+
+Strong typing
+
+No duplicated logic
+
+Clean folder structure
+
+Feature-based architecture
+
+Meaningful variable names
+
+No magic numbers
+
+---
+
+# File Organization
+
+Every component should look like
+
+```
+EditorToolbar/
+
+EditorToolbar.tsx
+
+EditorToolbar.module.css
+
+index.ts
+```
+
+---
+
+# Code Style
+
+Prefer
+
+```
+const Component = () => {}
+```
+
+Use named exports.
+
+No default exports unless necessary.
+
+Strict TypeScript.
+
+---
+
+# UI Expectations
+
+Every page should feel like it was designed by a professional product designer.
+
+Think
+
+Linear
+
+Raycast
+
+Arc Browser
+
+Dropbox Paper
+
+Figma
+
+Material Design 3
+
+Avoid copying their layouts.
+
+Only take inspiration from their quality.
+
+---
+
+# AI Behavior
+
+Whenever generating UI:
+
+* Use Material UI components first.
+* Build reusable components.
+* Keep layouts consistent.
+* Use CSS Modules for styling.
+* Do not overuse custom CSS when MUI already provides structure.
+* Do not use `sx` except in rare edge cases.
+* Follow spacing and typography consistently.
+* Prefer composition over duplication.
+* Keep the design elegant, minimal, and production-ready.
+
+Every screen, component, and interaction should be ready for a real SaaS product, not just a demo.
